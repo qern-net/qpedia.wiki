@@ -11,16 +11,17 @@ Auto-detected from whichever key is present; set `QPEDIA_LLM_PROVIDER` to
 override. Detection order: explicit `QPEDIA_LLM_PROVIDER` → `ANTHROPIC_API_KEY`
 → `OPENAI_API_KEY` → `OPENROUTER_API_KEY` → `QPEDIA_LLM_BASE_URL`
 (OpenAI-compatible). If none is set, classify/distill are skipped and
-affected sources are marked `Tainted`.
+affected sources are marked `Tainted`. For the full picture — including
+**local/on-prem inference** and **air-gapped** operation — see [[Models]].
 
 | Variable | Purpose |
 |---|---|
-| `QPEDIA_LLM_PROVIDER` | `anthropic` / `openai` / `openrouter` / `openai-compatible` |
+| `QPEDIA_LLM_PROVIDER` | `anthropic` / `openai` / `openrouter` / `openai-compatible` (aliases `vllm`, `ollama`) |
 | `QPEDIA_LLM_MODEL` | Override the per-provider default model |
 | `ANTHROPIC_API_KEY` | Anthropic direct |
 | `OPENAI_API_KEY` | OpenAI direct |
 | `OPENROUTER_API_KEY` | OpenRouter |
-| `QPEDIA_LLM_BASE_URL` / `QPEDIA_LLM_API_KEY` | OpenAI-compatible endpoint (vLLM / Ollama / LM Studio) |
+| `QPEDIA_LLM_BASE_URL` / `QPEDIA_LLM_API_KEY` | OpenAI-compatible endpoint (vLLM / Ollama / LM Studio) — fully local |
 
 ## Storage
 
@@ -37,8 +38,12 @@ affected sources are marked `Tainted`.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `QPEDIA_EMBED_MODEL` | `bge-small-en-v1.5` | Local embedding model |
+| `QPEDIA_EMBED_MODEL` | `bge-small-en-v1.5` | Local embedding model (`bge-small` 384-dim or `bge-base` 768-dim) |
 | `QPEDIA_EMBED_CACHE_DIR` | `/data/models` | Model download cache |
+
+Embeddings run locally via fastembed-rs (no API). Note that switching to a
+non-384-dim model requires a schema change to `wiki_pages.embedding` plus a
+`reembed` — see [[Models]].
 
 ## Auth
 

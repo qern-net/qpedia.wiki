@@ -4,6 +4,7 @@
 - [[Architecture]]
 - [[Ingest Pipeline]]
 - [[Extraction]]
+- [[Models]]
 - [[Storage Model]]
 - [[Authentication]]
 - [[Connectors]]

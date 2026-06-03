@@ -46,6 +46,7 @@ streaming answer with inline citations.
 ## Going deeper
 
 - **[[Extraction]]** — PDF / DOCX / HTML / OCR / archives / media
+- **[[Models]]** — choosing the embedding model and (local) LLM
 - **[[Storage Model]]** — serve-to vs index-in-place; connectors as the primary path
 - **[[Authentication]]** — Firebase federation, dev mode, workspaces
 - **[[Connectors]]** — Confluence and the connector extension points
