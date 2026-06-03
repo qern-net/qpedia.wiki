@@ -69,6 +69,11 @@ LIMIT $k;
   with GIN.
 - RLS scopes results to the tenant — no `WHERE tenant_id` in the query.
 
+> The weighted-sum blend shown here is the current implementation. See
+> **[[Retrieval]]** for why it's being replaced with Reciprocal Rank
+> Fusion + a cross-encoder reranker, and **[[Retrieval Benchmark]]** for
+> how the change is measured.
+
 ## Identifiers
 
 Internal primary keys are sequential integers. User-facing handles are

@@ -29,6 +29,10 @@ Legend: ✅ shipped · 🟢 in progress · ⚪ planned
 
 ## Planned
 
+- ⚪ **Retrieval: RRF fusion** — replace the weighted-sum hybrid score with Reciprocal Rank Fusion ([[Retrieval]]); highest priority
+- ⚪ **Retrieval: cross-encoder reranking** — mandatory `bge-reranker-v2-m3` stage, in-process ([[Models]])
+- ⚪ **Retrieval: `simple` tsvector** for verbatim identifier matching
+- ⚪ **Retrieval benchmark** — commit the corpus + query set and wire it to CI ([[Retrieval Benchmark]])
 - ⚪ Origin linkage on sources → incremental sync + deletion propagation ([[Storage Model]])
 - ⚪ Blob-as-cache and a `localfs` zero-copy connector
 - ⚪ Remote HTML / URL source (paste a URL → fetch → distill → ingest)

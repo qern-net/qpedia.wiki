@@ -1,9 +1,10 @@
 # Models
 
-Qpedia uses two kinds of model: an **embedding model** for vectorization
-(local, in-process) and an **LLM** for classification, the ingest agent,
-chat synthesis, and image vision. Both are configurable, and both can run
-fully on-prem.
+Qpedia uses three kinds of model: an **embedding model** for vectorization,
+a **reranker** (cross-encoder) for final ranking, and an **LLM** for
+classification, the ingest agent, chat synthesis, and image vision. The
+embedder and reranker run locally and in-process; the LLM can too. All can
+run fully on-prem.
 
 ## Embedding model (vectorization)
 
@@ -37,6 +38,30 @@ Supported models:
 If the embedder can't initialize (no disk, download blocked), the app
 degrades gracefully rather than crashing — affected pages simply aren't
 indexed until it's available.
+
+## Reranker (cross-encoder)
+
+After hybrid search fuses the vector and lexical candidate lists (see
+[[Retrieval]]), a **cross-encoder reranker** reorders the top candidates
+for the final relevance gain. Unlike the bi-encoder embedder — which
+encodes the query and each document independently — the cross-encoder
+processes the query–document **pair jointly**, modeling token-level
+interaction. That is why it consistently beats bi-encoders on relevance
+benchmarks (BEIR), and why it's worth a forward pass per candidate over a
+small post-fusion set.
+
+| Property | Value |
+|---|---|
+| Model | `bge-reranker-v2-m3` |
+| Runtime | local, in-process via fastembed-rs / ONNX Runtime |
+| Multilingual | yes (matches the RTL / non-English content Qpedia ingests) |
+| Cache | `QPEDIA_EMBED_CACHE_DIR` (downloaded on first use, like the embedder) |
+
+The reranker is a **mandatory pipeline stage, not an optional sidecar** —
+it ships inside the app image and is always on. It runs only on the ~30
+candidates RRF produces (never as first-stage retrieval), then hands the
+final top-K to the synthesis phase. No extra container, no GPU required
+(GPU helps throughput but isn't needed for the small candidate set).
 
 ## LLM (inference)
 

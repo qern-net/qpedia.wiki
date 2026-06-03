@@ -45,11 +45,13 @@ streaming answer with inline citations.
 
 ## Going deeper
 
+- **[[Retrieval]]** — hybrid search, RRF fusion, cross-encoder reranking
 - **[[Extraction]]** — PDF / DOCX / HTML / OCR / archives / media
-- **[[Models]]** — choosing the embedding model and (local) LLM
+- **[[Models]]** — the embedder, reranker, and (local) LLM
 - **[[Storage Model]]** — serve-to vs index-in-place; connectors as the primary path
 - **[[Authentication]]** — Firebase federation, dev mode, workspaces
 - **[[Connectors]]** — Confluence and the connector extension points
+- **[[Retrieval Benchmark]]** — the corpus + queries we tune ranking against
 - **[[Roadmap]]** — what's shipped and what's next
 
 ---

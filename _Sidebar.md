@@ -4,6 +4,7 @@
 - [[Architecture]]
 - [[Ingest Pipeline]]
 - [[Extraction]]
+- [[Retrieval]]
 - [[Models]]
 - [[Storage Model]]
 - [[Authentication]]
@@ -13,6 +14,7 @@
 - [[Self Hosting]]
 - [[Configuration]]
 - [[Backup and Restore]]
+- [[Retrieval Benchmark]]
 
 **Project**
 - [[Roadmap]]
