@@ -69,10 +69,10 @@ LIMIT $k;
   with GIN.
 - RLS scopes results to the tenant — no `WHERE tenant_id` in the query.
 
-> The weighted-sum blend shown here is the current implementation. See
-> **[[Retrieval]]** for why it's being replaced with Reciprocal Rank
-> Fusion + a cross-encoder reranker, and **[[Retrieval Benchmark]]** for
-> how the change is measured.
+> The weighted-sum blend shown above is the original implementation. It has
+> been **replaced by Reciprocal Rank Fusion + a mandatory cross-encoder
+> reranker** — see **[[Retrieval]]** for the current ranking stack and
+> **[[Retrieval Benchmark]]** for how changes are measured.
 
 ## Identifiers
 

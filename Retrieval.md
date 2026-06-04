@@ -88,9 +88,12 @@ on relevance benchmarks (BEIR).
 Qpedia treats reranking as a **mandatory pipeline stage**, not an optional
 sidecar:
 
-- **Model:** `bge-reranker-v2-m3` — the strongest practical open
-  cross-encoder, multilingual (matches our already-ingested Urdu/RTL
-  content), long-context, same lineage as the `bge` embedder.
+- **Model:** `jina-reranker-v2-base-multilingual` (default) — a strong
+  multilingual cross-encoder that packages as a single clean ONNX file, so
+  it loads reliably in-process. `bge-reranker-v2-m3` (the strongest open
+  BGE cross-encoder) is selectable via `QPEDIA_RERANK_MODEL` but its
+  fastembed packaging needs an external `model.onnx.data` file that the
+  downloader doesn't fetch reliably — use it only if pre-seeded.
 - **Runtime:** in-process via fastembed-rs / ONNX Runtime — the same way
   the embedder runs. **No extra container, no sidecar.** It ships inside
   the app image and is always on.
@@ -111,7 +114,7 @@ query
         ▼   Reciprocal Rank Fusion (k = QPEDIA_RRF_K)
    fused candidate set  (top ~30)
         │
-        ▼   cross-encoder rerank (bge-reranker-v2-m3, in-process)
+        ▼   cross-encoder rerank (jina-reranker-v2 multilingual, in-process)
    final top-K
         │
         ▼   gather agent → streaming synthesis (SSE + citations)
@@ -142,8 +145,9 @@ Sequence: change ranking → run the benchmark → compare nDCG@10 / Recall@K
 | Stage | Status |
 |---|---|
 | Vector + lexical signals in one SQL query | ✅ shipped |
-| RRF fusion (replaces the weighted sum) | ⚪ planned — highest priority |
-| `bge-reranker-v2-m3` cross-encoder stage | ⚪ planned |
+| RRF fusion (replaces the weighted sum) | ✅ shipped |
+| `bge-reranker-v2-m3` cross-encoder stage | ✅ shipped (mandatory, in-process; default `jina-reranker-v2-base-multilingual`) |
+| `QPEDIA_RRF_K` tuning knob | ✅ shipped |
+| Retrieval benchmark (`qpedia-bench`) | ✅ shipped — corpus + queries + metrics |
 | `simple` tsvector for verbatim identifiers | ⚪ planned |
-| `QPEDIA_RRF_K` tuning knob | ⚪ planned |
-| Benchmark harness wired to CI | 🟢 see [[Retrieval Benchmark]] |
+| Benchmark wired into CI | ⚪ planned |

@@ -52,7 +52,8 @@ small post-fusion set.
 
 | Property | Value |
 |---|---|
-| Model | `bge-reranker-v2-m3` |
+| Model (default) | `jina-reranker-v2-base-multilingual` |
+| Also selectable | `bge-reranker-v2-m3`, `bge-reranker-base`, `jina-reranker-v1-turbo-en` (via `QPEDIA_RERANK_MODEL`) |
 | Runtime | local, in-process via fastembed-rs / ONNX Runtime |
 | Multilingual | yes (matches the RTL / non-English content Qpedia ingests) |
 | Cache | `QPEDIA_EMBED_CACHE_DIR` (downloaded on first use, like the embedder) |
@@ -62,6 +63,14 @@ it ships inside the app image and is always on. It runs only on the ~30
 candidates RRF produces (never as first-stage retrieval), then hands the
 final top-K to the synthesis phase. No extra container, no GPU required
 (GPU helps throughput but isn't needed for the small candidate set).
+
+> **Model choice note.** The default is
+> `jina-reranker-v2-base-multilingual`: a strong multilingual cross-encoder
+> that packages as a single clean ONNX file, so it loads reliably
+> in-process. `bge-reranker-v2-m3` is the strongest open BGE cross-encoder
+> and is selectable, but its fastembed packaging splits weights into an
+> external `model.onnx.data` file that the downloader doesn't fetch
+> reliably — use it only if you pre-seed that file into the cache.
 
 ## LLM (inference)
 
