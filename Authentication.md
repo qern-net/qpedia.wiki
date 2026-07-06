@@ -36,6 +36,21 @@ console.
 Set `QPEDIA_FIREBASE_PROJECT_ID` to enable this mode. The frontend also
 needs the public `VITE_FIREBASE_*` config at build time.
 
+## Machine-to-machine (external apps)
+
+Browser users authenticate by session cookie; an external application calling
+`/api/v1` directly needs a non-interactive credential instead. The engine
+defines an **`ExternalAuthProvider`** extension point
+(`AppBuilder::with_auth_provider`): the `User` extractor consults a registered
+provider on every request **before** the session-cookie path, and the provider
+returns a `User` with a resolved tenant + groups — so RLS/ACL scoping is
+identical to a session, regardless of which path authenticated the request.
+
+This composes with any `QPEDIA_AUTH_MODE`; it is an extension point, not a
+fourth mode. The open engine ships **no concrete scheme** — a deployment
+registers whatever its consumers need (a static service token, an OAuth 2
+client-credentials JWT, etc.).
+
 ## Tenancy and workspaces
 
 Every login starts in an isolated individual workspace (`u-<uid>`), even a

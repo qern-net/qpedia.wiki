@@ -76,14 +76,19 @@ final top-K to the synthesis phase. No extra container, no GPU required
 
 The LLM provider is selected by `provider_from_env()` in `qpedia-llm`.
 Detection order: explicit `QPEDIA_LLM_PROVIDER` → `ANTHROPIC_API_KEY` →
-`OPENAI_API_KEY` → `OPENROUTER_API_KEY` → `QPEDIA_LLM_BASE_URL`.
+`OPENAI_API_KEY` → `OPENROUTER_API_KEY` → `GEMINI_API_KEY` → `QPEDIA_LLM_BASE_URL`.
 
 | Provider | Selected by | Default model |
 |---|---|---|
 | `anthropic` | `ANTHROPIC_API_KEY` | `claude-haiku-4-5` |
-| `openai` | `OPENAI_API_KEY` | `gpt-4.1-mini` |
+| `openai` | `OPENAI_API_KEY` | `gpt-5.4-mini` |
 | `openrouter` | `OPENROUTER_API_KEY` | `anthropic/claude-haiku-4-5` |
+| `gemini` | `GEMINI_API_KEY` | `gemini-3.5-flash` |
 | `openai-compatible` | `QPEDIA_LLM_BASE_URL` | `default` |
+
+`gemini` talks to Google **natively** via Gemini's OpenAI-compatible endpoint
+(reusing the same transport, no OpenRouter hop); set `GEMINI_BASE_URL` to
+override the endpoint.
 
 `QPEDIA_LLM_MODEL` overrides the model for any provider.
 
@@ -126,7 +131,7 @@ Image OCR and description reuse the LLM provider:
 | `QPEDIA_VISION=0` | Disable image vision entirely |
 
 For OpenAI / OpenRouter the current model is used automatically when it's
-multimodal (`gpt-4.1-mini` and friends). Anthropic-direct and bare local
+multimodal (`gpt-5.4-mini` and friends). Anthropic-direct and bare local
 endpoints require an explicit `QPEDIA_VISION_MODEL` to opt in. On any
 error, the image falls back to the metadata floor. See [[Extraction]].
 

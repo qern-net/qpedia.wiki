@@ -8,6 +8,7 @@
 - [[Models]]
 - [[Storage Model]]
 - [[Authentication]]
+- [[Integration]]
 - [[Connectors]]
 
 **Operating**

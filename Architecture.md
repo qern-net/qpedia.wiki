@@ -74,6 +74,19 @@ LIMIT $k;
 > reranker** — see **[[Retrieval]]** for the current ranking stack and
 > **[[Retrieval Benchmark]]** for how changes are measured.
 
+## Observability
+
+The engine is instrumented with OpenTelemetry and **exports OTLP** (traces,
+metrics, logs) to a deployment-configured endpoint
+(`OTEL_EXPORTER_OTLP_ENDPOINT`); unset means console-only, and no collector is
+bundled. Each request opens an `HTTP_Span` continuing the inbound W3C trace
+context; background jobs run under a `Job_Span` linked to the originating
+request through the job payload; datastore calls emit spans carrying the
+tenant. Metrics include `jobs.completed`, `jobs.queue.depth`, and
+`dependency.up`. `GET /api/v1/health` is a readiness probe that checks backing
+dependencies; `GET /api/v1/version` reports the engine version. See
+[[Configuration]] for the telemetry environment variables.
+
 ## Identifiers
 
 Internal primary keys are sequential integers. User-facing handles are
@@ -89,7 +102,7 @@ id.
 | `qpedia-pg-store` | All SQL; tenant isolation via `SET LOCAL` + RLS |
 | `qpedia-store` | Filesystem: blob store + per-tenant git wiki repos |
 | `qpedia-extract` | Text extraction: PDF, DOCX, HTML, plain text, OCR |
-| `qpedia-llm` | LLM provider abstraction (Anthropic / OpenAI / OpenRouter / OpenAI-compatible) |
+| `qpedia-llm` | LLM provider abstraction (Anthropic / OpenAI / OpenRouter / Gemini / OpenAI-compatible) |
 | `qpedia-embed` | Local embeddings via fastembed-rs |
 | `qpedia-ingest` | Ingest pipeline: state machine, agent loop, validator, job runner |
 | `qpedia-retriever` | Query-time RAG: gather (agent) + synthesize (streaming) |

@@ -146,7 +146,7 @@ Sequence: change ranking → run the benchmark → compare nDCG@10 / Recall@K
 |---|---|
 | Vector + lexical signals in one SQL query | ✅ shipped |
 | RRF fusion (replaces the weighted sum) | ✅ shipped |
-| `bge-reranker-v2-m3` cross-encoder stage | ✅ shipped (mandatory, in-process; default `jina-reranker-v2-base-multilingual`) |
+| Cross-encoder reranker stage (default `jina-reranker-v2-base-multilingual`) | ✅ shipped (mandatory, in-process) |
 | `QPEDIA_RRF_K` tuning knob | ✅ shipped |
 | Retrieval benchmark (`qpedia-bench`) | ✅ shipped — corpus + queries + metrics |
 | `simple` tsvector for verbatim identifiers | ⚪ planned |

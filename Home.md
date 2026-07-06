@@ -25,6 +25,12 @@ This is the documentation wiki for the open-source engine
   Browse, diff, blame, `git clone`. No lock-in on the artifact.
 - **Synthesis is paid once, not per query.** Cost scales with ingestion,
   not usage. Predictable LLM bills.
+- **It's a platform, not a silo.** Other applications build on Qpedia over a
+  versioned `/api/v1` contract and an `ExternalAuthProvider` extension point —
+  see [[Integration]].
+- **It's a platform, not a silo.** Other applications build on Qpedia over a
+  versioned `/api/v1` contract and an `ExternalAuthProvider` extension point —
+  see [[Integration]].
 
 ## How it works
 
@@ -50,6 +56,7 @@ streaming answer with inline citations.
 - **[[Models]]** — the embedder, reranker, and (local) LLM
 - **[[Storage Model]]** — serve-to vs index-in-place; connectors as the primary path
 - **[[Authentication]]** — Firebase federation, dev mode, workspaces
+- **[[Integration]]** — build on Qpedia: the `/api/v1` contract, `AppBuilder` overlay, and M2M auth
 - **[[Connectors]]** — Confluence and the connector extension points
 - **[[Retrieval Benchmark]]** — the corpus + queries we tune ranking against
 - **[[Roadmap]]** — what's shipped and what's next

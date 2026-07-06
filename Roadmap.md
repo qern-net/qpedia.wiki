@@ -12,7 +12,7 @@ Legend: ✅ shipped · 🟢 in progress · ⚪ planned
 - ✅ Postgres + pgvector storage with RLS tenant isolation
 - ✅ Firebase Auth federation; dev mode; individual + invite-based org workspaces
 - ✅ Ingest state machine with idempotent stages and a visible job queue
-- ✅ Hybrid search: **RRF fusion** + mandatory **`bge-reranker-v2-m3`** cross-encoder ([[Retrieval]])
+- ✅ Hybrid search: **RRF fusion** + a mandatory cross-encoder reranker (default `jina-reranker-v2-base-multilingual`) ([[Retrieval]])
 - ✅ Agentic chat retriever (gather + streaming synthesis) with citations
 - ✅ Lint pass: orphans, broken links, index drift, near-duplicates, contradictions
 - ✅ Remove pipeline with full multi-store cleanup
@@ -21,6 +21,12 @@ Legend: ✅ shipped · 🟢 in progress · ⚪ planned
 - ✅ Multi-worker job runner, chat rate limiting, backup/restore scripts, migration CI
 - ✅ Deeper wiki taxonomy; bulk folder upload; replace-in-place
 - ✅ Retrieval benchmark (`qpedia-bench`): labeled corpus + queries, per-category metrics ([[Retrieval Benchmark]])
+- ✅ External-app integration: versioned, frozen `/api/v1` contract + `ExternalAuthProvider` (M2M) extension point ([[Integration]])
+- ✅ OpenTelemetry observability (OTLP export-only): HTTP / job / datastore spans, job + queue-depth + dependency metrics, `/api/v1/health` readiness
+- ✅ Native Google Gemini provider ([[Models]]); per-tenant BYO LLM config (encrypted at rest)
+- ✅ **Platform integration** — versioned `/api/v1` contract (frozen at v1) + `ExternalAuthProvider` machine-to-machine extension point ([[Integration]])
+- ✅ **OpenTelemetry observability** (OTLP export-only): HTTP / job / datastore spans, job-outcome / queue-depth / dependency metrics, and a `GET /api/v1/health` readiness probe
+- ✅ Per-tenant BYO LLM config (RLS-isolated, key encrypted at rest); native Google **Gemini** provider
 
 ## In progress
 
@@ -37,7 +43,6 @@ Legend: ✅ shipped · 🟢 in progress · ⚪ planned
 - ⚪ Remote HTML / URL source (paste a URL → fetch → distill → ingest)
 - ⚪ Google Drive and GitHub connectors ([[Connectors]])
 - ⚪ Multi-language wiki (per-page tsvector config + multilingual embedder)
-- ⚪ OpenTelemetry export wiring
 - ⚪ Native / non-Docker packaging (embedded Postgres + Marker)
 
 See the [Architecture reference](https://github.com/qern-net/qpedia/blob/main/DESIGN.md)
