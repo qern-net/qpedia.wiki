@@ -1,7 +1,7 @@
 # Roadmap
 
 A distilled view of the engine roadmap. This wiki tracks the **open-source
-engine**; the managed [Qpedia Cloud](https://qpedia.qern.net) offering
+engine**; the managed [Qpedia Cloud](https://qpedia.cloud) offering
 adds premium connectors, enterprise SSO (SAML/SCIM), compliance exports,
 and hosted-LLM operations on top.
 

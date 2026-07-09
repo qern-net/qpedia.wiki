@@ -3,7 +3,7 @@
 This repository is the **engine** — a Rust workspace. The production
 container image and SvelteKit frontend are maintained in the deployment
 overlay; for a one-command managed instance use
-[Qpedia Cloud](https://qpedia.qern.net).
+[Qpedia Cloud](https://qpedia.cloud).
 
 To run the engine from source you need a recent Rust toolchain and a
 PostgreSQL 17 instance with the `pgvector` extension.

@@ -33,7 +33,7 @@ affected sources are marked `Tainted`. For the full picture — including
 | `QPEDIA_DB_PASSWORD` | `qpedia-dev` | Postgres password (single source of truth) |
 | `QPEDIA_DB_MAX_CONN` | `16` | sqlx pool max connections |
 | `QPEDIA_WIKI_AUTHOR_NAME` | `qpedia-bot` | Git commit author name |
-| `QPEDIA_WIKI_AUTHOR_EMAIL` | `bot@qpedia.local` | Git commit author email |
+| `QPEDIA_WIKI_AUTHOR_EMAIL` | `bot@qpedia.cloud` | Git commit author email |
 | `QPEDIA_SECRET_KEY` | — | Master key (pgcrypto) encrypting per-tenant BYO LLM API keys at rest; only needed when tenants store their own keys |
 
 ## Embedding

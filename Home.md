@@ -10,7 +10,7 @@ layer — queries hit the already-distilled wiki, not raw chunks.
 This is the documentation wiki for the open-source engine
 ([`qern-net/qpedia`](https://github.com/qern-net/qpedia), Apache-2.0).
 
-> ☁️ **Don't want to run it yourself?** [Qpedia Cloud](https://qpedia.qern.net)
+> ☁️ **Don't want to run it yourself?** [Qpedia Cloud](https://qpedia.cloud)
 > is the managed, hosted version — connect Google Drive, SharePoint, or
 > Confluence and get a living wiki in minutes.
 

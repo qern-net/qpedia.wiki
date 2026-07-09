@@ -20,4 +20,4 @@
 **Project**
 - [[Roadmap]]
 - [Source (GitHub)](https://github.com/qern-net/qpedia)
-- [Qpedia Cloud](https://qpedia.qern.net)
+- [Qpedia Cloud](https://qpedia.cloud)

@@ -71,7 +71,7 @@ Google Workspace / Microsoft Entra).
 > reading the provider's already-verified domain list — closes that hole.
 
 Enterprise SSO federation (SAML/SCIM, GCIP/WorkOS) is part of the managed
-[Qpedia Cloud](https://qpedia.qern.net) offering; the open engine ships
+[Qpedia Cloud](https://qpedia.cloud) offering; the open engine ships
 dev mode, Firebase federation, individual + invite-based org workspaces,
 and DNS-TXT domain verification.
 
